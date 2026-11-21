@@ -3,22 +3,30 @@ import * as ui from './UI.js'
 // getCards, addToBoard, titleValidator, descriptionValidator
 api.getCards()
 
+api.resetAPIbtn.addEventListener('click',api.resetAPI)
+
 api.refreshBtn.addEventListener("click", function() {
     location.reload()
     api.getCards()
 })
-//TODO
-ui.todoSelection.addEventListener('change', (event) => {
-  ui.addToBoard(event,ui.todoElementsWrapper,'todo')
-})
-//inProgress
-ui.inProgressSelection.addEventListener('change', (event) => {
-  ui.addToBoard(event,ui.inProgressElementsWrapper, 'in-progress')
-} )
-//DONE
-ui.doneSelection.addEventListener('change', (event) => {
-  ui.addToBoard(event,ui.doneElementWrapper, 'done')
-} )
+
+
+
+// //TODO
+// ui.todoSelection.addEventListener('change', (event) => {
+//   ui.addToBoard(event,ui.todoElementsWrapper,'todo')
+// })
+// //inProgress
+// ui.inProgressSelection.addEventListener('change', (event) => {
+//   ui.addToBoard(event,ui.inProgressElementsWrapper, 'in-progress')
+// } )
+// //DONE
+// ui.doneSelection.addEventListener('change', (event) => {
+//   ui.addToBoard(event,ui.doneElementWrapper, 'done')
+// } )
+
+
+
 
 
 // INPUT VALIDATORS
@@ -42,3 +50,10 @@ ui.HiddBtn.addEventListener('click', function(){
 
 // ui.uiFilter.addEventListener('click', ui.openUiFilter)
 ui.openUiFilter()
+
+
+//UPDATE MODAL
+ui.updateHidden.addEventListener('click', () => {
+  ui.updateModal.style.display = "none"
+})
+

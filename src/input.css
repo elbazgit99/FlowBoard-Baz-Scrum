@@ -102,8 +102,7 @@
     margin-top: 20px;
 }
 
-.modal-btn,
-.updateBtn {
+.modal-btn{
     padding: 0.7rem 1rem;
     border: none;
     border-radius: 5px;
@@ -112,7 +111,8 @@
     background-color: #2A2A2D;
 }
 
-#addBtn {
+#addBtn,
+#updateBtn {
     background-color: #111113;
 }
 

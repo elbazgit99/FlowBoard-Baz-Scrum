@@ -14,6 +14,7 @@
     --spacing: 0.25rem;
     --text-2xl: 1.5rem;
     --text-2xl--line-height: calc(2 / 1.5);
+    --font-weight-bold: 700;
     --radius-sm: 0.25rem;
     --radius-md: 0.375rem;
     --radius-xl: 0.75rem;
@@ -176,9 +177,6 @@
   .mb-4 {
     margin-bottom: calc(var(--spacing) * 4);
   }
-  .mb-5 {
-    margin-bottom: calc(var(--spacing) * 5);
-  }
   .block {
     display: block;
   }
@@ -196,6 +194,9 @@
   }
   .h-10 {
     height: calc(var(--spacing) * 10);
+  }
+  .w-30 {
+    width: calc(var(--spacing) * 30);
   }
   .w-40 {
     width: calc(var(--spacing) * 40);
@@ -229,9 +230,6 @@
   }
   .content-between {
     align-content: space-between;
-  }
-  .content-center {
-    align-content: center;
   }
   .items-center {
     align-items: center;
@@ -282,6 +280,9 @@
   .border-b-gray-500 {
     border-bottom-color: var(--color-gray-500);
   }
+  .bg-\[\#\#111113\] {
+    background-color: ##111113;
+  }
   .bg-\[\#2A2A2D\] {
     background-color: #2A2A2D;
   }
@@ -293,6 +294,9 @@
   }
   .bg-\[\#39393D\] {
     background-color: #39393D;
+  }
+  .bg-\[\#111113\] {
+    background-color: #111113;
   }
   .bg-\[\#202023\] {
     background-color: #202023;
@@ -315,6 +319,10 @@
   .text-2xl {
     font-size: var(--text-2xl);
     line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
   }
   .text-red-700 {
     color: var(--color-red-700);
@@ -420,7 +428,7 @@
   color: white;
   background-color: #2A2A2D;
 }
-#addBtn {
+#addBtn, #updateBtn {
   background-color: #111113;
 }
 #HiddBtn {
@@ -440,6 +448,10 @@
   syntax: "*";
   inherits: false;
   initial-value: solid;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
 }
 @property --tw-outline-style {
   syntax: "*";
@@ -503,6 +515,7 @@
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
       --tw-border-style: solid;
+      --tw-font-weight: initial;
       --tw-outline-style: solid;
       --tw-blur: initial;
       --tw-brightness: initial;

@@ -25,7 +25,6 @@
       </span>
     
    </section>
-<button  ></button>
   <main class="grid grid-cols-5 gap-4 ">
     <aside class="p-3 bg-[#18181B] border border-[#27272A] rounded-xl grid  gap-2">
       <span class=" p-2 bg-[#202023] rounded-sm">Backlog</span>
@@ -42,15 +41,15 @@
           <input id="searchInput" type="search" placeholder="Filter Board By title"
             class="bg-[#202023]  p-2 w-92 max-w-92 rounded-md " style="border: solid 1px #38383d; ">
         </label>
+        <button id="showBacklogBtn" class="h-10 bg-[##111113] p-2 rounded-md w-40 border border-white/75">Backlog</button>
         <button id="openModal" type="button"
-          class="h-10 bg-[#39393D]  p-2 rounded-md w-40 border border-white/75">Create Card 　 +</button>
+          class="h-10 bg-[##111113]  p-2 rounded-md w-40 border border-white/75">+　Create Card</button>
           <span id="filterSpn" style="display: flex; column-gap: 1rem;">
-            <select name="PriorityFilter" id="PriorityFilter"  class="h-10 bg-[#39393D]  p-2 rounded-md w-40 border border-white/75" style="text-align: center;">
+            <select name="PriorityFilter" id="PriorityFilter"  class="h-10 bg-[#111113]  p-2 rounded-md w-40 border border-white/75" style="text-align: center;">
               <option value="" selected disabled>Priorities</option>
             </select>
-            
-            <select name="MembersFilter" id="membersFilter"  class="h-10 bg-[#39393D]  p-2 rounded-md w-40 border border-white/75" style="text-align: center;">
-              <option value="" selected disabled>Members</option>
+            <select name="MembersFilter" id="membersFilter"  class="h-10 bg-[#111113]  p-2 rounded-md w-40 border border-white/75" style="text-align: center;">
+              <option value="" selected disabled class="font-bold">Members</option>
             </select>
           </span>
           <img id="uiFilter" src="./assets/filter.svg" class="h-10  p-2 rounded-md border border-white/75"
@@ -65,6 +64,7 @@
             <small class="msg  text-red-700"></small>
 
           </span>
+          <input type="hidden" id="hiddenId">
 
           <label class="modal-label">Title
             <input id="titleInpt" type="text" class="modal-input" placeholder="Enter ticket title...">
@@ -90,7 +90,6 @@
                     <option value="done">Done</option>
                   </select>
                 </label>
-
               </div>
 
               <div id="priorityItem" class="detail-item">
@@ -117,15 +116,17 @@
       </section>
       <!-- end modal -->
 
-      <!-- EDIT MODAL  -->
-      <!-- <section id="ticketModal" class="modalWrapper">
-        <form id="creatCardForm" class="modalForm">
+      <!-- update MODAL  -->
+      <section id="updateModal" class="modalWrapper">
+        <form id="creatCardForm" class="modalForm" >
           <span>
             <h2 id="modalTitle" class="modal-title">Create Ticket</h2>
             <small class="msg  text-red-700"></small>
 
           </span>
-
+          <label >
+            <input type="hidden" id="hiddenForId">
+          </label>
           <label class="modal-label">Title
             <input id="titleInpt" type="text" class="modal-input" placeholder="Enter ticket title...">
           </label>
@@ -169,25 +170,23 @@
           </fieldset>
 
           <div id="modalButtons" class="modal-btns">
-            <button id="addBtn" type="submit" class="modal-btn">Add</button>
-            <button id="HiddBtn" type="button" class="modal-btn">hidd</button>
+            <button id="updateBtn" type="submit" class="modal-btn">Update</button>
+            <button id="updateHidden" type="button" class="modal-btn">hidd</button>
           </div>
 
         </form>
-      </section> -->
+      </section>
       <!-- END EDITE MODAL -->
       <div id="BoardsContainer" class="grid grid-cols-3 gap-5">
 
         <!-- TODO -->
         <div id="todo" class="boards  p-3 bg-[#18181B] border border-[#27272A] rounded-xl grid  gap-2">
-          <label>
-            <!-- named StatusSelection  in js  -->
+          <!-- <label>
             <select id="todoSelection" name="todoSelection" style="appearance: none; color: rgb(176, 154, 154);"
               class="bg-[#202023]  p-2 w-full rounded-md border border-white/75">
               <option value="" selected disabled>Select Todo ... 　　　　　　　　　　　　▼</option>
-              <!-- <option value=""></option> create them in js -->
             </select>
-          </label>
+          </label> -->
           <h4>To Do</h4>
           <!-- named statusBoardWrapper  in js  -->
           <article id="todoElementsWrapper" class="flex flex-col gap-3 p-2 bg-[#202023] rounded-sm">
@@ -198,12 +197,12 @@
 
         <!-- IN PROGRESS -->
         <div class="boards  p-3 bg-[#18181B] border border-[#27272A] rounded-xl grid  gap-2">
-          <label>
+          <!-- <label>
             <select id="inProgressSelection" name="inProgress" style="appearance: none; color: rgb(176, 154, 154);"
               class="bg-[#202023]  p-2 w-full rounded-md border border-white/75">
               <option value="" selected disabled>Select In-Progress ... 　　　　　　　　 ▼</option>
             </select>
-          </label>
+          </label> -->
 
           <h4>In Progress</h4>
           <article id="inProgressElementsWrapper" class="flex flex-col gap-3 p-2 bg-[#202023] rounded-sm">
@@ -216,12 +215,12 @@
         <!-- DONE -->
         <div id="done" class="boards   p-3 bg-[#18181B] border border-[#27272A] rounded-xl grid  gap-2">
 
-          <label>
+          <!-- <label>
             <select id="doneSelection" name="doneSelection" style="appearance: none; color: rgb(176, 154, 154);"
               class="bg-[#202023]  p-2 w-full rounded-md border border-b-gray-500">
               <option value="" selected disabled>Select Done ...　　　　　　　　　　　　▼ </option>
             </select>
-          </label>
+          </label> -->
 
           <h4>Done</h4>
           <article id="doneElementWrapper" class="flex flex-col gap-3 p-2 bg-[#202023] rounded-sm">

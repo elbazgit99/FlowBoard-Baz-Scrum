@@ -1,5 +1,5 @@
-import {cardsDb} from "./API.js"
 
+import {cardsDb,UpdateCard,deleteCard,getCards} from "./API.js";
 
 function SetLetters(name) { return /^\p{L}+(?: \p{L}+)*$/u.test(name) }
 function SetDescription(dscrip) { return /^[\p{L}\p{N} .,:\n]*$/u.test(dscrip) }
@@ -7,6 +7,8 @@ function SetMaxLength(inputName, MaxLengthNum) { return inputName.maxLength = Ma
 function setRequired(inputName, boolean) { return inputName.required = boolean }
 
 let ticketFilter = []
+console.log(ticketFilter);
+
 
 export function displayCards(boardStatus, statSelect) {
   ticketFilter = []
@@ -14,12 +16,15 @@ export function displayCards(boardStatus, statSelect) {
     // console.log(cardsDb)
     // title, status,priority,assignee
     let Ticket = {
+      id : card.id,
       title : card.title,
       status : card.status,
       priority: card.priority,
       assignee: card.assignee
     }
+    
     ticketFilter.push(Ticket)
+    
   }
   ticketFilter.forEach(ticket => {
     if (ticket.status == boardStatus) {
@@ -36,10 +41,15 @@ export function displayCards(boardStatus, statSelect) {
     }
   })
 }
+export let showBacklogBtn = document.getElementById('showBacklogBtn')
 
-export let todoSelection = document.getElementById('todoSelection')
-export let inProgressSelection = document.getElementById('inProgressSelection')
-export let doneSelection = document.getElementById('doneSelection')
+export function displayBacklog(){
+
+}
+
+// export let todoSelection = document.getElementById('todoSelection')
+// export let inProgressSelection = document.getElementById('inProgressSelection')
+// export let doneSelection = document.getElementById('doneSelection')
 
 //TODO
 export let todoElementsWrapper = document.getElementById('todoElementsWrapper')
@@ -60,21 +70,26 @@ export let titleInpt = document.getElementById("titleInpt")
 export let descriptionInpt = document.getElementById("descriptionInpt")
 
 let statusSelection = document.getElementById("statusSelection")
-
 let prioritySelection = document.getElementById("prioritySelection")
 
 let modalBtnsSpn = document.getElementById('modalBtnsSpn')
 
+export let updateModal = document.getElementById('updateModal')
+export let updateHidden =  document.getElementById('updateHidden')
 
 //EVENT function
 export function addToBoard(event,ticketWrapper,ticketStatus){
   let selectedTitle = event.target.value
+  let ticketId = document.createElement('input')
+  ticketId.type = 'hidden'
   let selectedTicket = ticketFilter.find(ticket => 
     ticket.title === selectedTitle && ticket.status === ticketStatus
+    && ticket.id === ticketId
   )
   let boardSpn = document.createElement('span')
   boardSpn.classList.add("bg-[#2A2A2D]","rounded-md","ticketCards")
-
+  // ticketId.value = selectedTicket.id
+  
   let boardTitle = document.createElement('h3')
   boardTitle.classList.add("ticketTitle")
   boardTitle.value = selectedTicket.title
@@ -89,25 +104,13 @@ export function addToBoard(event,ticketWrapper,ticketStatus){
 
       let editebtn = document.createElement('img')
       editebtn.src = "./assets/edite.svg"
-      editebtn.addEventListener('click', function(){
-        ticketModal.style.display = "flex";
-        addBtn.style.display = "none"
-        let updateBtn = document.createElement('button')
-        updateBtn.type = 'submit'
-        updateBtn.textContent = "Update"
-        updateBtn.classList.add('updateBtn')
-        
-        modalBtnsSpn.insertBefore(updateBtn, modalBtnsSpn.firstChild)
-      })
+
+
       prioritySelection.append(priorityOptions)
       
-  boardSpn.append(boardTitle,prioritySelection,editebtn)
+  boardSpn.append(boardTitle,prioritySelection,editebtn,deleteBtn)
   ticketWrapper.append(boardSpn)
-      
 }
-
-
-
 
 
 export function titleValidator(){
@@ -146,14 +149,22 @@ export function descriptionValidator(){
   }
 }
 
-//new form data
+let hiddenId = document.getElementById('hiddenId')
 
 export function submitForm(event){
-
+  
   event.preventDefault()
   titleValidator()
   descriptionValidator()
+  let selectedInput = event.target.value
+  let selectedTicketId = ticketFilter.find(card => card.id === selectedInput)
+
+  const formData = new FormData(creatCardForm)
+  console.log(formData)
+  
+  
   let newTicket = {
+    id : hiddenId.id,
     title : titleInpt.value,
     description : descriptionInpt.value,
     status : statusSelection.value,
@@ -179,12 +190,13 @@ export function submitForm(event){
   }
 
   ticketModal.style.display = "none"
-  let toHiddUpdateBtn = document.getElementById('updateBtn')
-  toHiddUpdateBtn.classList.add('hidden')
-  creatCardForm.reset();
+
+  
+  creatCardForm.reset()
 }
 
-//some
+
+
 export let searchInput =  document.getElementById('searchInput')
 export function searchByTitle(event) {
   let inputText = event.target.value.toLowerCase().trim()
@@ -235,3 +247,20 @@ export function openUiFilter(){
   // filterSpn.append(prioritySelect,membersSelect)
 }
 // openUiFilter()
+
+
+export function deleteUiCard(){
+          let deleteBtn = document.createElement('button')
+
+        deleteBtn.textContent = 'Delete'
+
+        deleteBtn.addEventListener('click', async function() {
+
+          try {
+            await deleteCard(selectedTicket.id)
+
+          } catch (error) {
+            console.error(error)
+          }
+        })
+}
