@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: StyreneB-Regular;
+  font-family:StyreneB-Regular-Trial;
   src: url(/fonts/StyreneB-Regular-Trial-BF63f6cbe9db1d5.otf);
 }
 
 *{
-  font-family:'StyreneB-Regular' ;
+  font-family: "StyreneB-Regular-Trial";
   box-sizing: border-box;
 }
-
+/* npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch */
 
 .modalWrapper {
     display: none;
