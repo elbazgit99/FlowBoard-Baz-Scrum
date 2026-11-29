@@ -1,13 +1,13 @@
 import * as api from './API.js'
 import * as ui from './UI.js'
-// getCards, addToBoard, titleValidator, descriptionValidator
-api.getCards()
+// getData, addToBoard, titleValidator, descriptionValidator
+await api.getData()
 
 api.resetAPIbtn.addEventListener('click',api.resetAPI)
 
 api.refreshBtn.addEventListener("click", function() {
     location.reload()
-    api.getCards()
+    api.getData()
 })
 
 

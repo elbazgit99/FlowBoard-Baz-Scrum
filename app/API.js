@@ -1,14 +1,15 @@
 
 import axios from 'axios';
 // import { displayCards} from './UI.js'
-import { openUiFilter, submitForm } from './UI.js'
 // import { todoSelection, inProgressSelection, doneSelection} from './UI.js'
+import { openUiFilter, submitForm } from './UI.js'
 import { creatCardForm } from './UI.js'
 
 import axiosRetry from "https://cdn.jsdelivr.net/npm/axios-retry@4.5.0/+esm"
 
 export let cardsDb = []
-const url = "https://flowboard-api-virid.vercel.app/cards"
+console.log(cardsDb);
+
 
 
 axiosRetry(axios, {
@@ -30,6 +31,10 @@ let resError = document.getElementById('resError');
 
 resetWrapper.insertBefore(resetAPIbtn, resetWrapper.firstChild)
 
+
+
+const url = "https://flowboard-api-virid.vercel.app/cards"
+
 const options = {
   params: {
     password: '1234',
@@ -41,12 +46,12 @@ const options = {
   }
 }
 
-
-export async function getCards() {  
+export async function getData() {  
   try {
-    const res = await axios.get(url)
-    const ticket = await res.data
-    cardsDb = ticket
+    const { data } = await axios.get(url)    
+    cardsDb = data
+    console.log(cardsDb);
+
     // displayCards('todo', todoSelection)
     // displayCards('in-progress', inProgressSelection)
     // displayCards('done', doneSelection)
@@ -60,6 +65,10 @@ export async function getCards() {
   }
 }
 
+
+
+
+
 export async function UpdateCard(cardId, cardData) {
   try {
     const res = await axios.put(
@@ -70,7 +79,7 @@ export async function UpdateCard(cardId, cardData) {
 
     console.log("Updated:", res.data)
 
-    await getCards()
+    await getData()
 
     return res.data
 
@@ -90,7 +99,7 @@ export async function deleteCard(cardId) {
 
     console.log("Deleted:", res.data)
 
-    await getCards()
+    await getData()
 
     return res.data
 
@@ -101,18 +110,16 @@ export async function deleteCard(cardId) {
 
 
 export async function resetAPI() {
-const options = {
-  method: 'POST',
-  url: 'https://flowboard-api-virid.vercel.app/reset',
-  headers: {
-    'X-Workspace': 'public'
-  }
-}
+
 
 try {
-  const { data } = await axios.request(options)
+  const { data } = await axios.request(PostOptions)
     console.log(data)
-  } catch (error) {
+  }
+catch (error) {
     console.error(error)
+    console.log(error.data);
+    console.log(error.status);
+
   }
 }

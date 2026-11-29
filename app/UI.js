@@ -1,5 +1,5 @@
 
-import {cardsDb,UpdateCard,deleteCard,getCards} from "./API.js";
+import {cardsDb,UpdateCard,deleteCard,getData} from "./API.js";
 
 function SetLetters(name) { return /^\p{L}+(?: \p{L}+)*$/u.test(name) }
 function SetDescription(dscrip) { return /^[\p{L}\p{N} .,:\n]*$/u.test(dscrip) }
@@ -12,23 +12,8 @@ console.log(ticketFilter);
 
 export function displayCards(boardStatus, statSelect) {
   ticketFilter = []
-  for( let card of cardsDb){
-    // console.log(cardsDb)
-    // title, status,priority,assignee
-    let Ticket = {
-      id : card.id,
-      title : card.title,
-      status : card.status,
-      priority: card.priority,
-      assignee: card.assignee
-    }
-    
-    ticketFilter.push(Ticket)
-    
-  }
   ticketFilter.forEach(ticket => {
     if (ticket.status == boardStatus) {
-        
         let StatusSelection = statSelect // already exist
         let statusOptions = document.createElement('option')
         statusOptions.style.color = 'white'
@@ -41,9 +26,13 @@ export function displayCards(boardStatus, statSelect) {
     }
   })
 }
-export let showBacklogBtn = document.getElementById('showBacklogBtn')
+export const showBacklogBtn = document.getElementById('showBacklogBtn')
+export const backlogWrapper = document.getElementById('backlogWrapper')
+showBacklogBtn.addEventListener('click', displayBacklog)
 
 export function displayBacklog(){
+  backlogWrapper.classList.remove('hidden')
+  backlogWrapper.classList.add('flex')
 
 }
 
