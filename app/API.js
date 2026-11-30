@@ -50,8 +50,8 @@ export async function getData() {
     const { data } = await axios.get(url)    
     cardsDb = data
     console.log(cardsDb);
-    displayCards()
     displayBacklog()
+    displayCards()
 
     // displayCards('todo', todoSelection)
     // displayCards('in-progress', inProgressSelection)

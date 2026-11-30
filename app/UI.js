@@ -6,7 +6,7 @@ function SetDescription(dscrip) { return /^[\p{L}\p{N} .,:\n]*$/u.test(dscrip) }
 function SetMaxLength(inputName, MaxLengthNum) { return inputName.maxLength = MaxLengthNum }
 function setRequired(inputName, boolean) { return inputName.required = boolean }
 
-let ticketFilter = []
+let ticketFilter = [] // this arr for checking cases
 console.log(ticketFilter);
 
 
@@ -30,16 +30,32 @@ export function displayCards(boardStatus, statSelect) {
 
 export const backlogWrapper = document.getElementById('backlogWrapper')
 export const urderedList = document.getElementById('tickeList')
-
 export function displayBacklog(backloglist = cardsDb){
   // urderedList.replaceChildren()
   backloglist.forEach(card => {
-
     
+    const taskList = document.createElement('li')
+    taskList.id = card.id
+    taskList.classList = "flex justify-between my-2"
+    console.log(taskList);
+
+    const taskChecker = document.createElement('input')
+    taskChecker.type = "checkbox"
+    taskChecker.classList = "taskChecker"
+
+    const tagsSelect = document.createElement('select')
+    tagsSelect.classList = "h-7 w-25 bg-[##111113] p-2 rounded-md  border border-white/75"
+    const tagOptions = document.createElement('option')
+    tagOptions.value = card.tags
+    tagOptions.textContent = card.tags
+    tagsSelect.append(tagOptions)
+
+    // input.replaceWith(title)
+
+    taskList.append(taskChecker, tagsSelect)
+    urderedList.append(taskList)
   })
-
 }
-
 
 export const showBacklogBtn = document.getElementById('showBacklogBtn')
 showBacklogBtn.addEventListener('click', showBacklog)

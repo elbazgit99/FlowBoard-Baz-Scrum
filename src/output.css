@@ -184,35 +184,17 @@
   .col-span-4 {
     grid-column: span 4 / span 4;
   }
-  .mr-0 {
-    margin-right: 0px;
-  }
-  .mr-1 {
-    margin-right: var(--spacing);
+  .my-2 {
+    margin-block: calc(var(--spacing) * 2);
   }
   .mr-2 {
     margin-right: calc(var(--spacing) * 2);
-  }
-  .mr-3 {
-    margin-right: calc(var(--spacing) * 3);
-  }
-  .mr-5 {
-    margin-right: calc(var(--spacing) * 5);
-  }
-  .mr-\[30\%\] {
-    margin-right: 30%;
-  }
-  .mr-\[50\%\] {
-    margin-right: 50%;
   }
   .mr-auto {
     margin-right: auto;
   }
   .mb-4 {
     margin-bottom: calc(var(--spacing) * 4);
-  }
-  .ml-1 {
-    margin-left: var(--spacing);
   }
   .block {
     display: block;
@@ -229,11 +211,29 @@
   .table {
     display: table;
   }
+  .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
+  .h-7 {
+    height: calc(var(--spacing) * 7);
+  }
   .h-10 {
     height: calc(var(--spacing) * 10);
   }
+  .h-20 {
+    height: calc(var(--spacing) * 20);
+  }
   .h-full {
     height: 100%;
+  }
+  .w-4 {
+    width: calc(var(--spacing) * 4);
+  }
+  .w-20 {
+    width: calc(var(--spacing) * 20);
+  }
+  .w-25 {
+    width: calc(var(--spacing) * 25);
   }
   .w-30 {
     width: calc(var(--spacing) * 30);
@@ -244,17 +244,11 @@
   .w-92 {
     width: calc(var(--spacing) * 92);
   }
-  .w-\[30\%\] {
-    width: 30%;
-  }
   .w-\[50\%\] {
     width: 50%;
   }
   .w-\[70\%\] {
     width: 70%;
-  }
-  .w-\[90\%\] {
-    width: 90%;
   }
   .w-full {
     width: 100%;
@@ -310,6 +304,9 @@
   .gap-x-5 {
     column-gap: calc(var(--spacing) * 5);
   }
+  .rounded {
+    border-radius: 0.25rem;
+  }
   .rounded-md {
     border-radius: var(--radius-md);
   }
@@ -332,6 +329,12 @@
   }
   .border-white {
     border-color: var(--color-white);
+  }
+  .border-white\/55 {
+    border-color: color-mix(in srgb, #fff 55%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 55%, transparent);
+    }
   }
   .border-white\/75 {
     border-color: color-mix(in srgb, #fff 75%, transparent);
@@ -508,6 +511,24 @@
 .ticketCards {
   display: flex;
   justify-content: space-between;
+}
+input[type="checkbox"] {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid #888;
+  border-radius: 4px;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+input[type="checkbox"]:checked::after {
+  content: "✓";
+  color: white;
+}
+input[type="checkbox"]:checked {
+  background-color: #6366f1;
+  border-color: #6366f1;
 }
 @media (max-width: 400px) {
   .details-row {
