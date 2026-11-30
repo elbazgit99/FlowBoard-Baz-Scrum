@@ -184,11 +184,35 @@
   .col-span-4 {
     grid-column: span 4 / span 4;
   }
+  .mr-0 {
+    margin-right: 0px;
+  }
+  .mr-1 {
+    margin-right: var(--spacing);
+  }
+  .mr-2 {
+    margin-right: calc(var(--spacing) * 2);
+  }
+  .mr-3 {
+    margin-right: calc(var(--spacing) * 3);
+  }
+  .mr-5 {
+    margin-right: calc(var(--spacing) * 5);
+  }
+  .mr-\[30\%\] {
+    margin-right: 30%;
+  }
+  .mr-\[50\%\] {
+    margin-right: 50%;
+  }
   .mr-auto {
     margin-right: auto;
   }
   .mb-4 {
     margin-bottom: calc(var(--spacing) * 4);
+  }
+  .ml-1 {
+    margin-left: var(--spacing);
   }
   .block {
     display: block;
@@ -201,6 +225,9 @@
   }
   .hidden {
     display: none;
+  }
+  .table {
+    display: table;
   }
   .h-10 {
     height: calc(var(--spacing) * 10);
@@ -217,6 +244,15 @@
   .w-92 {
     width: calc(var(--spacing) * 92);
   }
+  .w-\[30\%\] {
+    width: 30%;
+  }
+  .w-\[50\%\] {
+    width: 50%;
+  }
+  .w-\[70\%\] {
+    width: 70%;
+  }
   .w-\[90\%\] {
     width: 90%;
   }
@@ -225,6 +261,12 @@
   }
   .max-w-92 {
     max-width: calc(var(--spacing) * 92);
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .resize {
+    resize: both;
   }
   .grid-cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -243,6 +285,9 @@
   }
   .items-center {
     align-items: center;
+  }
+  .justify-between {
+    justify-content: space-between;
   }
   .justify-center {
     justify-content: center;
@@ -284,6 +329,9 @@
   }
   .border-\[\#27272A\] {
     border-color: #27272A;
+  }
+  .border-white {
+    border-color: var(--color-white);
   }
   .border-white\/75 {
     border-color: color-mix(in srgb, #fff 75%, transparent);
@@ -352,6 +400,9 @@
   }
   .text-white {
     color: var(--color-white);
+  }
+  .underline {
+    text-decoration-line: underline;
   }
   .outline {
     outline-style: var(--tw-outline-style);
@@ -434,7 +485,7 @@
   border: 1px solid #444;
   border-radius: 5px;
 }
-.modal-btns {
+.modal-btns, .backlogBtns {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
@@ -451,7 +502,7 @@
 #addBtn, #updateBtn {
   background-color: #111113;
 }
-#HiddBtn {
+#HiddBtn, #HiddBacklogBtn {
   background-color: #39393D;
 }
 .ticketCards {

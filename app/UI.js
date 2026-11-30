@@ -26,16 +26,33 @@ export function displayCards(boardStatus, statSelect) {
     }
   })
 }
-export const showBacklogBtn = document.getElementById('showBacklogBtn')
-export const backlogWrapper = document.getElementById('backlogWrapper')
-showBacklogBtn.addEventListener('click', displayBacklog)
 
-export function displayBacklog(){
-  backlogWrapper.classList.remove('hidden')
-  backlogWrapper.classList.add('flex')
+
+export const backlogWrapper = document.getElementById('backlogWrapper')
+export const urderedList = document.getElementById('tickeList')
+
+export function displayBacklog(backloglist = cardsDb){
+  // urderedList.replaceChildren()
+  backloglist.forEach(card => {
+
+    
+  })
 
 }
 
+
+export const showBacklogBtn = document.getElementById('showBacklogBtn')
+showBacklogBtn.addEventListener('click', showBacklog)
+export function showBacklog(){
+  backlogWrapper.classList.remove('hidden')
+  backlogWrapper.classList.add('flex')
+}
+const hideBacklogBtn = document.getElementById('HiddBacklogBtn')
+hideBacklogBtn.addEventListener('click', hideBacklog)
+export function hideBacklog(){
+  backlogWrapper.classList.add('hidden')
+  backlogWrapper.classList.remove('flex')
+}
 // export let todoSelection = document.getElementById('todoSelection')
 // export let inProgressSelection = document.getElementById('inProgressSelection')
 // export let doneSelection = document.getElementById('doneSelection')

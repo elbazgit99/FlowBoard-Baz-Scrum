@@ -1,6 +1,6 @@
 
 import axios from 'axios';
-// import { displayCards} from './UI.js'
+import { displayCards, displayBacklog} from './UI.js'
 // import { todoSelection, inProgressSelection, doneSelection} from './UI.js'
 import { openUiFilter, submitForm } from './UI.js'
 import { creatCardForm } from './UI.js'
@@ -8,9 +8,8 @@ import { creatCardForm } from './UI.js'
 import axiosRetry from "https://cdn.jsdelivr.net/npm/axios-retry@4.5.0/+esm"
 
 export let cardsDb = []
-console.log(cardsDb);
-
-
+/*console.log(cardsDb); NOTE: THIS WILL ALWAYS RUN AS EMPTY ARRAY? BECAUSE IT RUNS BEFORE THE PROMISE
+BUT THE GOODE NEWS IS WE CAN MANIPULATE THROGHT IT THE DATA INSIDE THE API FUNCTIONS*/
 
 axiosRetry(axios, {
   retries: 3,
@@ -20,7 +19,7 @@ axiosRetry(axios, {
   }
 })
 
-export let resetAPIbtn = document.createElement('button')
+export const resetAPIbtn = document.createElement('button')
 
 resetAPIbtn.textContent = "Reset API"
 resetAPIbtn.classList.add("h-10", "bg-[#39393D]", "p-2", "rounded-md","w-30", "border", "border-white/75")
@@ -51,6 +50,8 @@ export async function getData() {
     const { data } = await axios.get(url)    
     cardsDb = data
     console.log(cardsDb);
+    displayCards()
+    displayBacklog()
 
     // displayCards('todo', todoSelection)
     // displayCards('in-progress', inProgressSelection)
@@ -108,9 +109,18 @@ export async function deleteCard(cardId) {
   }
 }
 
+const PostOptions = {
+  method: 'POST',
+  url: 'https://flowboard-api-virid.vercel.app/reset',
+  headers: {
+    'X-Workspace': 'public',
+  },
+  params:{
+    password : "1234"
+  }
+}
 
 export async function resetAPI() {
-
 
 try {
   const { data } = await axios.request(PostOptions)

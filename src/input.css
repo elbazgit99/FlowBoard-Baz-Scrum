@@ -95,7 +95,8 @@
 }
 
 
-.modal-btns {
+.modal-btns,
+.backlogBtns {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
@@ -116,7 +117,8 @@
     background-color: #111113;
 }
 
-#HiddBtn {
+#HiddBtn,
+#HiddBacklogBtn {
     background-color: #39393D;
 }
 

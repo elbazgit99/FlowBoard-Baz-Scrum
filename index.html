@@ -28,30 +28,41 @@
 
   </section>
   <main class="grid grid-cols-5 gap-4 ">
+    <!-- NEVER FORGET TO HIDE THIS BACKLOG AS DEFAULT -->
+    <section id="backlogWrapper" class=" fixed top-0 left-0 flex-col justify-center items-center  h-full w-full bg-[#20202480] ">
+      <div id="backlogContent" class=" rounded-t-lg px-8 py-3 w-[70%] max-w[30rem] bg-[#202023]">
+        <h4 class="flex mr-auto"><input type="checkbox" class="mr-2"> Backlog <span> (25 items)</span></h4>
 
-    <section id="backlogWrapper" class="hidden fixed top-0 left-0 flex-col justify-center items-center  h-full w-full bg-[#20202480] ">
-      <div id="backlogContent" class=" rounded-t-lg px-8 py-3 w-[90%] max-w[30rem] bg-[#202023]">
-        <h4 class="flex mr-auto">backlog <span> (25 items)</span></h4>
-        <ul class="w[90%]">
-  
-          <li class="flex"><input type="checkbox">
-            <h5>crate a function</h5> <data value="">20 nov</data>
+        <ul id="tickeList" class="w-full">
+
+          <li class="flex justify-between">
+            <input type="checkbox" class="mr-0">
+            <select name="" id=""><option value="">tags</option></select>
+            <h5 class="w-[50%]">create q ca</h5> 
+            <select name="" > <option value="">status</option> </select>
+            <input type="date">
             <select name="" id=""> <option value="">medium</option> </select>
-            <select name="" id=""> <option value="">hamza</option> </select>
+            <select name="" id=""> <option value="">assigned</option> </select>
+            <button>...</button>
           </li>
           
-          <li class="flex"><input type="checkbox">
-            <h5>crate a function</h5> <data value="">20 nov</data>
+          <li class="flex justify-between">
+            <input type="checkbox" class="mr-0">
+            <select name="" id=""><option value="">tags</option></select>
+            <h5 class="w-[50%]">create q ca</h5> 
+            <select name="" > <option value="">status</option> </select>
+            <input type="date">
             <select name="" id=""> <option value="">medium</option> </select>
-            <select name="" id=""> <option value="">hamza</option> </select>
+            <select name="" id=""> <option value="">assigned</option> </select>
+            <button>...</button>
           </li>
-  
-          <li class="flex"><input type="checkbox">
-            <h5>crate a function</h5> <data value="">20 nov</data>
-            <select name="" id=""> <option value="">medium</option> </select>
-            <select name="" id=""> <option value="">hamza</option> </select>
-          </li>
+          
+
         </ul>
+        <span id="modalBtnsSpn" class="backlogBtns">
+            <!-- <button id="addBtn" type="submit" class="modal-btn">Add</button> -->
+            <button id="HiddBacklogBtn" type="button" class="modal-btn">hidd</button>
+        </span>
 
       </div>
     </section>
