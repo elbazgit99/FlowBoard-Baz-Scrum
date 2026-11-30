@@ -44,15 +44,31 @@ export function displayBacklog(backloglist = cardsDb){
     taskChecker.classList = "taskChecker"
 
     const tagsSelect = document.createElement('select')
-    tagsSelect.classList = "h-7 w-25 bg-[##111113] p-2 rounded-md  border border-white/75"
-    const tagOptions = document.createElement('option')
-    tagOptions.value = card.tags
-    tagOptions.textContent = card.tags
-    tagsSelect.append(tagOptions)
-
+    tagsSelect.classList = " w-32 h-10 bg-[#2A2A2D] text-white  rounded-lg border border-[#3A3A3D]  px-3 py-2 outline-none"
+    card.tags.forEach(tag => {
+        const tagOptions = document.createElement('option')
+        tagOptions.classList = "bg-[#111113] rounded"
+        tagOptions.value = tag
+        tagOptions.textContent = tag
+        tagsSelect.append(tagOptions)
+    })
     // input.replaceWith(title)
+    //post the edited value to the server
+    const ticketTitleInpt = document.createElement('input')
+    ticketTitleInpt.classList = "w-[30%]"
+    ticketTitleInpt.value = card.title
 
-    taskList.append(taskChecker, tagsSelect)
+    const statusSelect = document.createElement('select')
+    statusSelect.classList = "w-32 h-10 bg-[#2A2A2D] text-white rounded-lg border border-[#3A3A3D] px-3 py-2 outline-none"
+
+    const statusOptions = document.createElement('option')
+    statusOptions.classList = " bg-[#111113] rounded "
+    statusOptions.value = card.status
+    statusOptions.textContent = card.status
+
+    statusSelect.append(statusOptions)
+
+    taskList.append(taskChecker, tagsSelect, ticketTitleInpt, statusSelect)
     urderedList.append(taskList)
   })
 }
