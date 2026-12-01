@@ -148,6 +148,21 @@ input[type="checkbox"]:checked {
 }
 
 
+#backlogContent::-webkit-scrollbar {
+    width: 6px;
+}
+
+#backlogContent::-webkit-scrollbar-thumb {
+    background: #3A3A3D;
+    border-radius: 10px;
+}
+
+#backlogContent::-webkit-scrollbar-track {
+    background: #202023;
+}
+
+
+
 @media (max-width: 400px) {
     .details-row {
         flex-direction: column;

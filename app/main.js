@@ -11,24 +11,6 @@ api.refreshBtn.addEventListener("click", function() {
 })
 
 
-
-// //TODO
-// ui.todoSelection.addEventListener('change', (event) => {
-//   ui.addToBoard(event,ui.todoElementsWrapper,'todo')
-// })
-// //inProgress
-// ui.inProgressSelection.addEventListener('change', (event) => {
-//   ui.addToBoard(event,ui.inProgressElementsWrapper, 'in-progress')
-// } )
-// //DONE
-// ui.doneSelection.addEventListener('change', (event) => {
-//   ui.addToBoard(event,ui.doneElementWrapper, 'done')
-// } )
-
-
-
-
-
 // INPUT VALIDATORS
 ui.titleInpt.addEventListener('input',ui.titleValidator)
 ui.descriptionInpt.addEventListener('input',ui.descriptionValidator)
@@ -53,7 +35,20 @@ ui.openUiFilter()
 
 
 //UPDATE MODAL
-ui.updateHidden.addEventListener('click', () => {
+ui.hideUpdateModalBtn.addEventListener('click', () => {
   ui.updateModal.style.display = "none"
 })
 
+
+ui.displayAiBtn.addEventListener('click', () => {
+  ui.AiModal.style.display = "flex"
+
+})
+
+ui.hideAiBtn.addEventListener('click', () => {
+  ui.AiModal.style.display = "none"
+})
+
+ui.showBacklogBtn.addEventListener('click', ui.showBacklog)
+
+ui.hideBacklogBtn.addEventListener('click', ui.hideBacklog)

@@ -1,6 +1,6 @@
 
 import axios from 'axios';
-import { displayCards, displayBacklog} from './UI.js'
+import {displayBacklog} from './UI.js'
 // import { todoSelection, inProgressSelection, doneSelection} from './UI.js'
 import { openUiFilter, submitForm } from './UI.js'
 import { creatCardForm } from './UI.js'
@@ -31,7 +31,6 @@ let resError = document.getElementById('resError');
 resetWrapper.insertBefore(resetAPIbtn, resetWrapper.firstChild)
 
 
-
 const url = "https://flowboard-api-virid.vercel.app/cards"
 
 const options = {
@@ -51,7 +50,6 @@ export async function getData() {
     cardsDb = data
     console.log(cardsDb);
     displayBacklog()
-    displayCards()
 
     // displayCards('todo', todoSelection)
     // displayCards('in-progress', inProgressSelection)

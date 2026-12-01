@@ -9,42 +9,39 @@ function setRequired(inputName, boolean) { return inputName.required = boolean }
 let ticketFilter = [] // this arr for checking cases
 console.log(ticketFilter);
 
-
-export function displayCards(boardStatus, statSelect) {
-  ticketFilter = []
-  ticketFilter.forEach(ticket => {
-    if (ticket.status == boardStatus) {
-        let StatusSelection = statSelect // already exist
-        let statusOptions = document.createElement('option')
-        statusOptions.style.color = 'white'
-  
-        statusOptions.textContent = ticket.title
-        statusOptions.value = ticket.title
-        StatusSelection.append(statusOptions)
-        return
-      
-    }
-  })
-}
-
-
 export const backlogWrapper = document.getElementById('backlogWrapper')
 export const urderedList = document.getElementById('tickeList')
+
+//TODO
+export let todoElementsWrapper = document.getElementById('todoElementsWrapper')
+//inProgress
+export let inProgressElementsWrapper = document.getElementById('inProgressElementsWrapper')
+//DONE
+export let doneElementWrapper = document.getElementById('doneElementWrapper')
+
+
+export const updateModal = document.getElementById('updateModal')
+export const hideUpdateModalBtn = document.getElementById('hideUpdateModalBtn')
+
+
 export function displayBacklog(backloglist = cardsDb){
-  // urderedList.replaceChildren()
+  urderedList.replaceChildren()
   backloglist.forEach(card => {
     
-    const taskList = document.createElement('li')
+    const taskList = document.createElement('li');
     taskList.id = card.id
     taskList.classList = "flex justify-between my-2"
-    console.log(taskList);
 
     const taskChecker = document.createElement('input')
     taskChecker.type = "checkbox"
     taskChecker.classList = "taskChecker"
+    taskChecker.checked = true
+
+    taskChecker.addEventListener('change', addToBoard )
 
     const tagsSelect = document.createElement('select')
     tagsSelect.classList = " w-32 h-10 bg-[#2A2A2D] text-white  rounded-lg border border-[#3A3A3D]  px-3 py-2 outline-none"
+
     card.tags.forEach(tag => {
         const tagOptions = document.createElement('option')
         tagOptions.classList = "bg-[#111113] rounded"
@@ -67,34 +64,31 @@ export function displayBacklog(backloglist = cardsDb){
     statusOptions.textContent = card.status
 
     statusSelect.append(statusOptions)
+    const editeTicketBtn = document.createElement('button')
+    editeTicketBtn.textContent = "°°°"
 
-    taskList.append(taskChecker, tagsSelect, ticketTitleInpt, statusSelect)
+    editeTicketBtn.addEventListener('click', function ticketEditor(){
+      updateModal.style.display = "flex"
+    })
+
+    taskList.append(taskChecker, tagsSelect, ticketTitleInpt, statusSelect, editeTicketBtn)
     urderedList.append(taskList)
   })
 }
 
+
 export const showBacklogBtn = document.getElementById('showBacklogBtn')
-showBacklogBtn.addEventListener('click', showBacklog)
 export function showBacklog(){
   backlogWrapper.classList.remove('hidden')
   backlogWrapper.classList.add('flex')
 }
-const hideBacklogBtn = document.getElementById('HiddBacklogBtn')
-hideBacklogBtn.addEventListener('click', hideBacklog)
+
+
+export const hideBacklogBtn = document.getElementById('HiddBacklogBtn')
 export function hideBacklog(){
   backlogWrapper.classList.add('hidden')
   backlogWrapper.classList.remove('flex')
 }
-// export let todoSelection = document.getElementById('todoSelection')
-// export let inProgressSelection = document.getElementById('inProgressSelection')
-// export let doneSelection = document.getElementById('doneSelection')
-
-//TODO
-export let todoElementsWrapper = document.getElementById('todoElementsWrapper')
-//inProgress
-export let inProgressElementsWrapper = document.getElementById('inProgressElementsWrapper')
-//DONE
-export let doneElementWrapper = document.getElementById('doneElementWrapper')
 
 
 export let ticketModal = document.getElementById("ticketModal")
@@ -112,43 +106,49 @@ let prioritySelection = document.getElementById("prioritySelection")
 
 let modalBtnsSpn = document.getElementById('modalBtnsSpn')
 
-export let updateModal = document.getElementById('updateModal')
-export let updateHidden =  document.getElementById('updateHidden')
 
+
+
+const tickeList = document.getElementById('tickeList')
+//YOU CAN ADD EVENT TO CHECKBOXS AND ASSIGN CHACKED AS DEFAULT ONCE IT CHECKED ADD TO BOARD
+// tickeList.addEventListener('click',)
 //EVENT function
 export function addToBoard(event,ticketWrapper,ticketStatus){
+
   let selectedTitle = event.target.value
   let ticketId = document.createElement('input')
   ticketId.type = 'hidden'
+  
+
   let selectedTicket = ticketFilter.find(ticket => 
-    ticket.title === selectedTitle && ticket.status === ticketStatus
+  ticket.title === selectedTitle && ticket.status === ticketStatus
     && ticket.id === ticketId
   )
-  let boardSpn = document.createElement('span')
+ let boardSpn = document.createElement('span')
   boardSpn.classList.add("bg-[#2A2A2D]","rounded-md","ticketCards")
-  // ticketId.value = selectedTicket.id
-  
-  let boardTitle = document.createElement('h3')
-  boardTitle.classList.add("ticketTitle")
-  boardTitle.value = selectedTicket.title
-  boardTitle.textContent = selectedTicket.title
+ ticketId.value = selectedTicket.id
+
+let boardTitle = document.createElement('h3')
+boardTitle.classList.add("ticketTitle")
+boardTitle.value = selectedTicket.title
+boardTitle.textContent = selectedTicket.title
 
   let prioritySelection = document.createElement('select')
-      let priorityOptions = document.createElement('option')
-      priorityOptions.classList.add("bg-[#2A2A2D]","rounded-md")
+  let priorityOptions = document.createElement('option')
+  priorityOptions.classList.add("bg-[#2A2A2D]","rounded-md")
 
-      priorityOptions.textContent = selectedTicket.priority
-      priorityOptions.value = selectedTicket.priority
+   priorityOptions.textContent = selectedTicket.priority
+  priorityOptions.value = selectedTicket.priority
 
-      let editebtn = document.createElement('img')
-      editebtn.src = "./assets/edite.svg"
+ let editebtn = document.createElement('img')
+ editebtn.src = "./assets/edite.svg"
 
+ prioritySelection.append(priorityOptions)
+ boardSpn.append(boardTitle,prioritySelection,editebtn,deleteBtn)
+ ticketWrapper.append(boardSpn)
 
-      prioritySelection.append(priorityOptions)
-      
-  boardSpn.append(boardTitle,prioritySelection,editebtn,deleteBtn)
-  ticketWrapper.append(boardSpn)
 }
+
 
 
 export function titleValidator(){
@@ -188,51 +188,52 @@ export function descriptionValidator(){
 }
 
 let hiddenId = document.getElementById('hiddenId')
+// export let todoSelection = document.getElementById('todoSelection')
+// export let inProgressSelection = document.getElementById('inProgressSelection')
+// export let doneSelection = document.getElementById('doneSelection')
 
 export function submitForm(event){
   
   event.preventDefault()
-  titleValidator()
-  descriptionValidator()
-  let selectedInput = event.target.value
-  let selectedTicketId = ticketFilter.find(card => card.id === selectedInput)
-
-  const formData = new FormData(creatCardForm)
-  console.log(formData)
-  
-  
+  if (!titleValidator()) {
+    return false
+  }
+  if (!descriptionValidator()) {
+    return false
+  }
   let newTicket = {
-    id : hiddenId.id,
+    id : crypto.randomUUID,
+    tags : [],
     title : titleInpt.value,
     description : descriptionInpt.value,
     status : statusSelection.value,
-    priority : prioritySelection.value
+    priority : prioritySelection.value,
   }
-  cardsDb.push(newTicket)
-  let newOption = document.createElement('option')
-  newOption.classList.add("bg-[#2A2A2D]","rounded-md")
-  newOption.style.color = "white"
 
-  newOption.value = newTicket.title
-  newOption.textContent = newTicket.title
+  if (!cardsDb.includes(newTicket)) {
+    cardsDb.unshift(newTicket)
+  }
   
-  // todoSelection   inProgressSelection  doneSelection
-  if (newTicket.status === 'todo') {
-    todoSelection.append(newOption)
-  }
-  else if(newTicket.status === 'in-progress'){
-    inProgressSelection.append(newOption)
-  }
-  else if(newTicket.status === 'done'){
-    doneSelection.append(newOption)
-  }
-
   ticketModal.style.display = "none"
-
-  
   creatCardForm.reset()
+  displayBacklog()
 }
 
+export function updateForm(){
+  // let newOption = document.createElement('option')
+  // newOption.classList.add("bg-[#2A2A2D]","rounded-md")
+  // newOption.style.color = "white"
+
+  // newOption.value = newTicket.title
+  // newOption.textContent = newTicket.title
+  
+  // let newOption = document.createElement('option')
+  // newOption.classList.add("bg-[#2A2A2D]","rounded-md")
+  // newOption.style.color = "white"
+
+  // newOption.value = newTicket.title
+  // newOption.textContent = newTicket.title
+}
 
 
 export let searchInput =  document.getElementById('searchInput')
@@ -267,20 +268,26 @@ export function openUiFilter(){
 
   let membersSelect = document.getElementById('membersFilter')
   membersSelect.classList.add("bg-[#2A2A2D]","rounded-md")
-
+  
   cardsDb.forEach(card => {
-      ticketFilter.push(card.priority, card.assignee)
+    if (!ticketFilter.includes(card.priority)) {
+      ticketFilter.push(card.priority)
       let priorityOptions = document.createElement('option')
       priorityOptions.style.color = 'white'
       priorityOptions.textContent = card.priority
       priorityOptions.value = card.priority
       prioritySelect.append(priorityOptions)
-
+      
+    }
+    if(!ticketFilter.includes(card.assignee)){
+      ticketFilter.push(card.assignee)
       let membersOptions = document.createElement('option')
       membersOptions.style.color = 'white'
       membersOptions.textContent = card.assignee
       membersOptions.value = card.assignee
       membersSelect.append(membersOptions)
+
+    }
   })
   // filterSpn.append(prioritySelect,membersSelect)
 }
@@ -302,3 +309,8 @@ export function deleteUiCard(){
           }
         })
 }
+
+export const AiModal = document.getElementById('AiModal')
+export const displayAiBtn = document.getElementById('displayAiBtn')
+export const hideAiBtn = document.getElementById('hideAiBtn')
+
