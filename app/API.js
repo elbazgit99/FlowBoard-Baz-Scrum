@@ -1,47 +1,153 @@
-  // import axios from 'axios';
-import {displayCards} from './UI.js'
-import {todoSelection, inProgressSelection, doneSelection} from './UI.js'
 
-  export let cardsDb = [];
- 
+import axios from 'axios';
+import {displayBacklog} from './UI.js'
+// import { todoSelection, inProgressSelection, doneSelection} from './UI.js'
+import { openUiFilter, submitForm } from './UI.js'
+import { creatCardForm } from './UI.js'
 
-  let resetWrapper = document.getElementById('resetWrapper')
-  let resError = document.createElement('p')
-  let retryBtn = document.createElement('button')
+import axiosRetry from "https://cdn.jsdelivr.net/npm/axios-retry@4.5.0/+esm"
 
-  let url = "https://flowboard-api-virid.vercel.app/cards"
+export let cardsDb = []
+/*console.log(cardsDb); NOTE: THIS WILL ALWAYS RUN AS EMPTY ARRAY? BECAUSE IT RUNS BEFORE THE PROMISE
+BUT THE GOODE NEWS IS WE CAN MANIPULATE THROGHT IT THE DATA INSIDE THE API FUNCTIONS*/
 
-  export async function getCards(){
-    
-    try {
-      const res = await fetch(url)
-      if (!res.ok) {
-        throw new Error(`Enable to fetch ${res.status}`)
-      }
-      const tickets = await res.json()
-      cardsDb = tickets
-      // console.log(cardsDb)
-      displayCards('todo',todoSelection)
-      displayCards('in-progress',inProgressSelection)
-      displayCards('done',doneSelection)
-      return cardsDb
-      
-    } catch (error) {
-      resError.textContent = error.message
-      resetWrapper.insertBefore(resError, resetWrapper.firstChild)
-    }
+axiosRetry(axios, {
+  retries: 3,
+  retryDelay: axiosRetry.exponentialDelay,
+  retryCondition: (error) => {
+    return axiosRetry.isNetworkOrIdempotentRequestError(error);
   }
+})
+
+export const resetAPIbtn = document.createElement('button')
+
+resetAPIbtn.textContent = "Reset API"
+resetAPIbtn.classList.add("h-10", "bg-[#39393D]", "p-2", "rounded-md","w-30", "border", "border-white/75")
+
+let resetWrapper = document.getElementById('resetWrapper')
+export let refreshBtn = document.getElementById('refreshBtn')
+let resError = document.getElementById('resError');
+
+resetWrapper.insertBefore(resetAPIbtn, resetWrapper.firstChild)
 
 
-  // let URL = ''
-  // async function getData(){
-  //   axios.get(url,{
-  //     headers : {
-  //       'Authorization' : 'hamza'
-  //     },
-  //     params : {
-  //       id : 2
-  //     }
-  //   })
-  // }
+const url = "https://flowboard-api-virid.vercel.app/cards"
 
+const options = {
+  params: {
+    password: '1234',
+    url : 'https://flowboard-api-virid.vercel.app/cards',
+  },
+  headers: {
+    'X-Workspace': 'public',
+    'Content-Type': 'application/json'
+  }
+}
+
+export async function getData() {  
+  try {
+    const { data } = await axios.get(url)    
+    cardsDb = data
+    console.log(cardsDb);
+    displayBacklog()
+
+    return cardsDb
+
+  } catch (error) {
+    resError.style.color = "#8E1B38";
+    resError.textContent = `⦿ Get Error: ${error.message}`
+    refreshBtn.style.display = "block"
+    resetAPIbtn.style.display = "none"
+  }
+}
+
+
+export let searchInput =  document.getElementById('searchInput')
+export async function filterData(event) {
+  let searchValue = event.target.value.trim()
+  const searchOptions = {
+      params: {
+        title_like: searchValue
+      },
+      headers: {
+        'X-Workspace': 'public'
+      }
+    }
+
+  try {
+    const { data } = await axios.get(url, searchOptions)
+
+    cardsDb = data
+    displayBacklog()
+    return cardsDb
+
+  } catch (error) {
+    console.error(error)
+  }
+}
+
+
+
+export async function UpdateCard(cardId, cardData) {
+  try {
+    const res = await axios.put(
+      url+cardId,
+      cardData,
+      options
+    );
+
+    console.log("Updated:", res.data)
+
+    await getData()
+
+    return res.data
+
+  } catch (error) {
+    console.error("Update Error:", error.message)
+  }
+}
+
+
+
+export async function deleteCard(cardId) {
+  try {
+    const res = await axios.delete(
+      url+cardId,
+      options
+    )
+
+    console.log("Deleted:", res.data)
+
+    await getData()
+
+    return res.data
+
+  } catch (error) {
+    console.error("Delete Error:", error.message)
+  }
+}
+
+const PostOptions = {
+  method: 'POST',
+  url: 'https://flowboard-api-virid.vercel.app/reset',
+  headers: {
+    'X-Workspace': 'public',
+  },
+  params:{
+    password : "1234"
+  }
+}
+
+export async function resetAPI() {
+
+try {
+  const { data } = await axios.request(PostOptions)
+    console.log(data)
+  }
+catch (error) {
+    console.error(error)
+    console.log(error.data);
+    console.log(error.status);
+
+  }
+}

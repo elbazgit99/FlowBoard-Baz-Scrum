@@ -1,22 +1,20 @@
-// import all your function here to display incliding ui, server,
 import * as api from './API.js'
 import * as ui from './UI.js'
-// getCards, addToBoard, titleValidator, descriptionValidator
+// getData, addToBoard, titleValidator, descriptionValidator
+async function init (){
+  await api.getData()
 
-api.getCards()
+}init()
 
-//TODO
-ui.todoSelection.addEventListener('change', (event) => {
-  ui.addToBoard(event,ui.todoElementsWrapper,'todo')
+ui.searchInput.addEventListener('input', api.filterData)
+
+api.resetAPIbtn.addEventListener('click',api.resetAPI)
+
+api.refreshBtn.addEventListener("click", function() {
+    location.reload()
+    api.getData()
 })
-//inProgress
-ui.inProgressSelection.addEventListener('change', (event) => {
-  ui.addToBoard(event,ui.inProgressElementsWrapper, 'in-progress')
-} )
-//DONE
-ui.doneSelection.addEventListener('change', (event) => {
-  ui.addToBoard(event,ui.doneElementWrapper, 'done')
-} )
+
 
 // INPUT VALIDATORS
 ui.titleInpt.addEventListener('input',ui.titleValidator)
@@ -26,18 +24,52 @@ ui.descriptionInpt.addEventListener('input',ui.descriptionValidator)
 ui.searchInput.addEventListener('input' , ui.searchByTitle)
 
 //form submition
-ui.creatCardForm.addEventListener('submit',ui.submitForm )
+ui.creatCardForm.addEventListener('submit',(event) => {
+  ui.submitForm(event)
+} )
+//display in boards
+ui.todoElementsWrapper.addEventListener('click',(event)=>{
+  ui.addToBoard(event,ui.todoElementsWrapper,"todo")
+})
+ui.todoElementsWrapper.addEventListener('click',(event)=>{
+  ui.addToBoard(event,ui.inProgressElementsWrapper,"in-progress")
+})
+ui.todoElementsWrapper.addEventListener('click',(event)=>{
+  ui.addToBoard(event,ui.doneElementWrapper,"done")
+})
+
 
 ui.openModal.addEventListener('click', function(){
   ui.ticketModal.style.display = "flex"
 })
+
 ui.HiddBtn.addEventListener('click', function(){
-  ticketModal.style.display = "none"
+  ui.ticketModal.style.display = "none"
 })
 
-ui.uiFilter.addEventListener('click', () => {
-  ui.filterSpn.style.display = 'flex'
-  ui.filterSpn.style.cursor = 'pointer'
+// ui.uiFilter.addEventListener('click', ui.openUiFilter)
+ui.openUiFilter()
 
-  
+
+//UPDATE MODAL
+ui.hideUpdateModalBtn.addEventListener('click', () => {
+  ui.updateModal.style.display = "none"
 })
+
+
+ui.displayAiBtn.addEventListener('click', () => {
+  ui.AiModal.style.display = "flex"
+
+})
+
+ui.hideAiBtn.addEventListener('click', () => {
+  ui.AiModal.style.display = "none"
+})
+
+ui.showBacklogBtn.addEventListener('click', ui.showBacklog)
+
+ui.hideBacklogBtn.addEventListener('click', ui.hideBacklog)
+
+
+
+ui.backlogLength.textContent = `(${api.cardsDb.length} items)`

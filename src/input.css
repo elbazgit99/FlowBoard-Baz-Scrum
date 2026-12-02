@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: StyreneB-Regular;
+  font-family:StyreneB-Regular-Trial;
   src: url(/fonts/StyreneB-Regular-Trial-BF63f6cbe9db1d5.otf);
 }
 
 *{
-  font-family:'StyreneB-Regular' ;
+  font-family: "StyreneB-Regular-Trial";
   box-sizing: border-box;
 }
-
+/* npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch */
 
 .modalWrapper {
     display: none;
@@ -95,14 +95,15 @@
 }
 
 
-.modal-btns {
+.modal-btns,
+.backlogBtns {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
     margin-top: 20px;
 }
 
-.modal-btn {
+.modal-btn{
     padding: 0.7rem 1rem;
     border: none;
     border-radius: 5px;
@@ -111,12 +112,53 @@
     background-color: #2A2A2D;
 }
 
-#addBtn {
+#addBtn,
+#updateBtn {
     background-color: #111113;
 }
 
-#HiddBtn {
+#HiddBtn,
+#HiddBacklogBtn {
     background-color: #39393D;
+}
+
+.ticketCards{
+    display: flex;
+    justify-content: space-between;
+}
+
+
+input[type="checkbox"] {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid #888;
+  border-radius: 4px;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+input[type="checkbox"]:checked::after {
+  content: "✓";
+  color: white;
+}
+input[type="checkbox"]:checked {
+  background-color: #6366f1;
+  border-color: #6366f1;
+}
+
+
+#backlogContent::-webkit-scrollbar {
+    width: 6px;
+}
+
+#backlogContent::-webkit-scrollbar-thumb {
+    background: #3A3A3D;
+    border-radius: 10px;
+}
+
+#backlogContent::-webkit-scrollbar-track {
+    background: #202023;
 }
 
 
