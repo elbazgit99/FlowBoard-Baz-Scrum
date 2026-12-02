@@ -51,9 +51,6 @@ export async function getData() {
     console.log(cardsDb);
     displayBacklog()
 
-    // displayCards('todo', todoSelection)
-    // displayCards('in-progress', inProgressSelection)
-    // displayCards('done', doneSelection)
     return cardsDb
 
   } catch (error) {
@@ -65,6 +62,29 @@ export async function getData() {
 }
 
 
+export let searchInput =  document.getElementById('searchInput')
+export async function filterData(event) {
+  let searchValue = event.target.value.trim()
+  const searchOptions = {
+      params: {
+        title_like: searchValue
+      },
+      headers: {
+        'X-Workspace': 'public'
+      }
+    }
+
+  try {
+    const { data } = await axios.get(url, searchOptions)
+
+    cardsDb = data
+    displayBacklog()
+    return cardsDb
+
+  } catch (error) {
+    console.error(error)
+  }
+}
 
 
 

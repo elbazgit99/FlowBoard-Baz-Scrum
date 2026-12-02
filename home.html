@@ -31,7 +31,7 @@
     <!-- NEVER FORGET TO HIDE THIS BACKLOG AS DEFAULT -->
     <section id="backlogWrapper" class="hidden fixed top-0 left-0 flex-col justify-center items-center  h-full w-full bg-[#20202480] ">
       <div id="backlogContent" class="overflow-y-auto rounded-3xl px-8 py-3 w-[75%] max-w[30rem] h-[75%] max-h[20%] bg-[#202023]">
-        <h4 class="flex mr-auto"><input type="checkbox" class="mr-2"> Backlog <span> (25 items)</span></h4>
+        <h4 class="flex mr-auto"><input id="checkAllBacklog" type="checkbox" class="mr-2"> Backlog <span id="backlogLength"> </span></h4>
 
         <ul id="tickeList" class="w-full">
 
@@ -211,14 +211,14 @@
           </fieldset>
 
           <div id="modalButtons" class="modal-btns">
-            <button id="updateModalBtn" type="submit" class="modal-btn">Update</button>
-            <button id="hideUpdateModalBtn" type="button" class="modal-btn">hide</button>
+            <button id="updateModalBtn"  class="modal-btn">Update</button>
+            <button id="hideUpdateModalBtn"  class="modal-btn">hide</button>
           </div>
 
         </form>
       </section>
       <!-- END EDITE MODAL -->
-      <div id="BoardsContainer" class="grid grid-cols-3 gap-5">
+      <div id="BoardsContainer" class="grid grid-cols-3 gap-5"> 
 
         <!-- TODO -->
         <div id="todo" class="boards  p-3 bg-[#18181B] border border-[#27272A] rounded-xl grid  gap-2">
@@ -269,8 +269,6 @@
           </article>
           <button id="add" type="button" class="modalBtn bg-[#202023]  rounded-md w-full">+</button>
         </div>
-
-
 
       </div>
     </section>
