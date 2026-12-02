@@ -1,19 +1,11 @@
 //when click + in board display modale of add and its status shouls be based on board btn
 //drag and drop to change board try to change the priority
-import { cardsDb, deleteCard } from "./API.js";
+import { cardsDb, updateData } from "./API.js";
 
-function SetLetters(name) {
-  return /^\p{L}+(?: \p{L}+)*$/u.test(name);
-}
-function SetDescription(dscrip) {
-  return /^[\p{L}\p{N} .,:\n]*$/u.test(dscrip);
-}
-function SetMaxLength(inputName, MaxLengthNum) {
-  return (inputName.maxLength = MaxLengthNum);
-}
-function setRequired(inputName, boolean) {
-  return (inputName.required = boolean);
-}
+function SetLetters(name) { return /^\p{L}+(?: \p{L}+)*$/u.test(name);}
+function SetDescription(dscrip) {return /^[\p{L}\p{N} .,:\n]*$/u.test(dscrip);}
+function SetMaxLength(inputName, MaxLengthNum) {return (inputName.maxLength = MaxLengthNum);}
+function setRequired(inputName, boolean) {return (inputName.required = boolean);}
 
 let ticketFilter = []; // this arr for checking cases
 
@@ -28,14 +20,9 @@ export const updateModal = document.getElementById("updateModal");
 export const hideUpdateModalBtn = document.getElementById("hideUpdateModalBtn");
 
 //To Insert Tickets into the board
-/* TODO*/ export let todoElementsWrapper = document.getElementById(
-  "todoElementsWrapper",
-);
-/*inProgress*/ export let inProgressElementsWrapper = document.getElementById(
-  "inProgressElementsWrapper",
-);
-/*DONE*/ export let doneElementWrapper =
-  document.getElementById("doneElementWrapper");
+/* TODO*/ export let todoElementsWrapper = document.getElementById("todoElementsWrapper",)
+/*inProgress*/ export let inProgressElementsWrapper = document.getElementById("inProgressElementsWrapper",);
+/*DONE*/ export let doneElementWrapper = document.getElementById("doneElementWrapper");
 
 export function displayBacklog(backloglist = cardsDb) {
   urderedList.replaceChildren();
@@ -98,9 +85,9 @@ export function displayBacklog(backloglist = cardsDb) {
     const editeTicketBtn = document.createElement("button");
     editeTicketBtn.textContent = "°°°";
 
-    editeTicketBtn.addEventListener("click", function ticketEditor() {
-      updateModal.style.display = "flex";
-    });
+    editeTicketBtn.addEventListener("click", () => {
+    fillUpdateForm(card)
+})
 
     taskList.append(
       taskChecker,
@@ -108,18 +95,18 @@ export function displayBacklog(backloglist = cardsDb) {
       ticketTitleInpt,
       statusSelect,
       editeTicketBtn,
-    );
-    urderedList.append(taskList);
-    taskChecker.dispatchEvent(new Event("change"));
+    )
+
+    urderedList.append(taskList)
+    taskChecker.dispatchEvent(new Event("change"))
   });
 }
 
-export const checkAllBacklog = document.getElementById("checkAllBacklog");
+export const checkAllBacklog = document.getElementById("checkAllBacklog")
 checkAllBacklog.addEventListener("change", () => {
-  const taskChecker = document.querySelectorAll(".taskChecker");
+  const taskChecker = document.querySelectorAll(".taskChecker")
   taskChecker.forEach((checker) => {
     checker.checked = checkAllBacklog.checked;
-    checkAllBacklog.dispatchEvent(new Event("change"));
   });
 });
 
@@ -130,7 +117,7 @@ export function showBacklog() {
   backlogWrapper.classList.add("flex");
 }
 
-export const hideBacklogBtn = document.getElementById("HiddBacklogBtn");
+export const hideBacklogBtn = document.getElementById("HiddBacklogBtn")
 export function hideBacklog() {
   backlogWrapper.classList.add("hidden");
   backlogWrapper.classList.remove("flex");
@@ -143,7 +130,7 @@ export function addToBoard(event, ticketWrapper, ticketStatus) {
   let selectedTicket = cardsDb.find(
     (ticket) => ticket.id == selectedId && ticket.status == ticketStatus,
   );
-  console.log(selectedId, ticketStatus, selectedTicket);
+  // console.log(selectedId, ticketStatus, selectedTicket);
   const isCardAded = document.querySelector(`input[id="${selectedId}"]`);
   // if (!isChecked) {
   //   isCardAded.remove()
@@ -269,20 +256,30 @@ export function submitForm(event) {
   creatCardForm.reset();
   displayBacklog();
 }
+export const editeCardForm = document.getElementById('editeCardForm');
+// to update data
+export async function updateForm(event) {
 
-export function updateForm() {
-  // let newOption = document.createElement('option')
-  // newOption.classList.add("bg-[#2A2A2D]","rounded-md")
-  // newOption.style.color = "white"
-  // newOption.value = newTicket.title
-  // newOption.textContent = newTicket.title
-  // let newOption = document.createElement('option')
-  // newOption.classList.add("bg-[#2A2A2D]","rounded-md")
-  // newOption.style.color = "white"
-  // newOption.value = newTicket.title
-  // newOption.textContent = newTicket.title
+    event.preventDefault();
+
+    const formData = new FormData(editeCardForm);
+    // FOR SEANDINGcardId and cardData to the API
+    const cardData = Object.fromEntries(formData);
+    const cardId = cardData.id;
+    //accepts two params cardId id in api and cardData as  requist Body
+    await updateData(cardId, cardData)
+    updateModal.style.display = "none";
 }
+// to retrive that from cards
+export function fillUpdateForm(ticket) {
+    editeCardForm.querySelector('[name="id"]').value = ticket.id;
+    editeCardForm.querySelector('[name="title"]').value = ticket.title;
+    editeCardForm.querySelector('[name="description"]').value = ticket.description;
+    editeCardForm.querySelector('[name="status"]').value = ticket.status;
+    editeCardForm.querySelector('[name="priority"]').value = ticket.priority;
 
+    updateModal.style.display = "flex";
+}
 export let uiFilter = document.getElementById("uiFilter");
 export let filterSpn = document.getElementById("filterSpn");
 
@@ -313,21 +310,7 @@ export function openUiFilter() {
   });
   // filterSpn.append(prioritySelect,membersSelect)
 }
-// openUiFilter()
 
-export function deleteUiCard() {
-  let deleteBtn = document.createElement("button");
-
-  deleteBtn.textContent = "Delete";
-
-  deleteBtn.addEventListener("click", async function () {
-    try {
-      await deleteCard(selectedTicket.id);
-    } catch (error) {
-      console.error(error);
-    }
-  });
-}
 
 export const AiModal = document.getElementById("AiModal");
 export const displayAiBtn = document.getElementById("displayAiBtn");

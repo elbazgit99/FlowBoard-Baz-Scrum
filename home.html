@@ -36,9 +36,9 @@
         <ul id="tickeList" class="w-full">
 
         </ul>
-        <span id="modalBtnsSpn" class="backlogBtns">
+        <span id="modalBtnsSpn" class="backlogBtns" ">
             <!-- <button id="addBtn" type="submit" class="modal-btn">Add</button> -->
-            <button id="HiddBacklogBtn" type="button" class="modal-btn" style="background: #111113;">hide</button>
+            <button id="HiddBacklogBtn" type="button" class="modal-btn " style="background: #111113; position: absolute; bottom:2.7rem ; border: solid 1px rgb(70, 70, 70);">hide</button>
         </span>
 
       </div>
@@ -166,14 +166,14 @@
 
           </span>
           <label>
-            <input type="hidden" id="hiddenForId">
+            <input name="id" type="hidden" id="hiddenForId">
           </label>
           <label class="modal-label">Title
-            <input id="titleInpt" type="text" class="modal-input" placeholder="Enter ticket title...">
+            <input name="title" id="titleInpt" type="text" class="modal-input" placeholder="Enter ticket title...">
           </label>
 
           <label class="modal-label">Description
-            <textarea id="descriptionInpt" class="modal-textarea" placeholder="Add a description..."></textarea>
+            <textarea name="description" id="descriptionInpt" class="modal-textarea" placeholder="Add a description..."></textarea>
           </label>
 
           <fieldset id="ticketDetails" class="ticket-details">
@@ -185,7 +185,7 @@
 
               <div id="statusItem" class="detail-item">
                 <label class="detail-label">Status
-                  <select id="statusSelection" class="detail-select" required>
+                  <select name="status" id="statusSelection" class="detail-select" required>
                     <option value="" selected disabled>Status ...</option>
                     <option value="todo">To Do</option>
                     <option value="in-progress">In Progress</option>
@@ -197,7 +197,7 @@
 
               <div id="priorityItem" class="detail-item">
                 <label class="detail-label">Priority
-                  <select id="prioritySelection" class="detail-select" required>
+                  <select name="priority" id="prioritySelection" class="detail-select" required>
                     <option value="" selected disabled>Priority ...</option>
                     <option value="high">High</option>
                     <option value="medium">Medium</option>

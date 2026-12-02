@@ -31,22 +31,13 @@ let resError = document.getElementById('resError');
 resetWrapper.insertBefore(resetAPIbtn, resetWrapper.firstChild)
 
 
-const url = "https://flowboard-api-virid.vercel.app/cards"
+const URL = "https://flowboard-api-virid.vercel.app/cards"
 
-const options = {
-  params: {
-    password: '1234',
-    url : 'https://flowboard-api-virid.vercel.app/cards',
-  },
-  headers: {
-    'X-Workspace': 'public',
-    'Content-Type': 'application/json'
-  }
-}
 
-export async function getData() {  
+
+export async function getData() {
   try {
-    const { data } = await axios.get(url)    
+    const { data } = await axios.get(URL)
     cardsDb = data
     console.log(cardsDb);
     displayBacklog()
@@ -75,7 +66,7 @@ export async function filterData(event) {
     }
 
   try {
-    const { data } = await axios.get(url, searchOptions)
+    const { data } = await axios.get(URL, searchOptions)
 
     cardsDb = data
     displayBacklog()
@@ -86,48 +77,52 @@ export async function filterData(event) {
   }
 }
 
-
-
-export async function UpdateCard(cardId, cardData) {
-  try {
-    const res = await axios.put(
-      url+cardId,
-      cardData,
-      options
-    );
-
-    console.log("Updated:", res.data)
-
-    await getData()
-
-    return res.data
-
-  } catch (error) {
-    console.error("Update Error:", error.message)
+const options = {
+  params: {
+    password: '1234',
+    url : 'https://flowboard-api-virid.vercel.app/cards',
+  },
+  headers: {
+    'X-Workspace': 'public',
+    'Content-Type': 'application/json'
   }
+}
+
+//cardId for for cards in url
+//cardData the  card object
+export async function updateData(cardId, cardData) {
+    try {
+        const options = {
+            headers: {
+                'X-Workspace': 'public',
+                'Content-Type': 'application/json'
+            },
+            params: {
+                password: '1234'
+            }
+        };
+
+        const { data } = await axios.put(
+            `${URL}/${cardId}`,
+            cardData, //Request body
+            options //config
+        )
+
+        console.log("Updated:", data)
+        await getData();
+
+        return data;
+
+    } catch (error) {
+        console.error("Update Error:", error.message)
+    }
 }
 
 
 
-export async function deleteCard(cardId) {
-  try {
-    const res = await axios.delete(
-      url+cardId,
-      options
-    )
+export async function resetAPI() {
 
-    console.log("Deleted:", res.data)
-
-    await getData()
-
-    return res.data
-
-  } catch (error) {
-    console.error("Delete Error:", error.message)
-  }
-}
-
-const PostOptions = {
+  const resetOptions = {
   method: 'POST',
   url: 'https://flowboard-api-virid.vercel.app/reset',
   headers: {
@@ -138,10 +133,8 @@ const PostOptions = {
   }
 }
 
-export async function resetAPI() {
-
 try {
-  const { data } = await axios.request(PostOptions)
+  const { data } = await axios.request(resetOptions)
     console.log(data)
   }
 catch (error) {

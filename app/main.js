@@ -57,10 +57,13 @@ ui.hideUpdateModalBtn.addEventListener('click', () => {
 })
 
 
+ui.editeCardForm.addEventListener('submit', ui.updateForm );
+
 ui.displayAiBtn.addEventListener('click', () => {
   ui.AiModal.style.display = "flex"
 
 })
+
 
 ui.hideAiBtn.addEventListener('click', () => {
   ui.AiModal.style.display = "none"
